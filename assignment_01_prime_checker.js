@@ -1,7 +1,6 @@
 // =============================================================================
 // PROGRAMMING FUNDAMENTALS — Assignment 1
 // =============================================================================
-//
 // TASK: Prime Number Checker
 //
 // Write a JavaScript program that checks whether a given number is prime.
@@ -37,9 +36,38 @@
 // - Use readlineSync.questionInt() to read integer input from the user.
 //
 
-//
-// =============================================================================
-// YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
-// =============================================================================
+const readlineSync = require('readline-sync');
+/**
+ * checks whether a number is a prime number 
+ * @param {number} num - The number to check.
+ * @returns {boolean} True if prime, false otherwise.
+ */
+function isPrime(num) {
+  
+  if (num < 2) {
+    return false;
+  }
 
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) {
+      return false; 
+    }
+  }
 
+  return true; 
+}
+
+/**
+ * Main execution function
+ */
+function main() {
+  const input = readlineSync.questionInt('Enter a number: ');
+
+  if (isPrime(input)) {
+    console.log(`${input} is a prime number.`);
+  } else {
+    console.log(`${input} is NOT a prime number.`);
+  }
+}
+
+main();
