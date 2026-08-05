@@ -59,4 +59,83 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+// MULTIPLICATION TABLE FUNCTIONS
+
+
+/**
+ * PART A: Prints the multiplication table for a single number from 1 to 12.
+ * 
+ * @param {number} num - The number to generate the table for.
+ */
+function printSingleTable(num) {
+  console.log(`\nMultiplication Table for ${num}:`);
+  
+  for (let i = 1; i <= 12; i++) {
+    // Format output with padding for alignment
+    const multiplier = String(i).padStart(2, ' ');
+    const product = num * i;
+    console.log(`  ${num}  x  ${multiplier}  =  ${product}`);
+  }
+}
+
+/**
+ * PART B: Prints full multiplication tables for every number from 1 to N.
+ * 
+ * @param {number} n - The maximum number to generate tables up to.
+ */
+function printMultipleTables(n) {
+  for (let i = 1; i <= n; i++) {
+    printSingleTable(i);
+    if (i < n) {
+      console.log("  ---------------------------");
+    }
+  }
+}
+
+// MAIN PROGRAM EXECUTION
+
+
+function main() {
+  console.log("==========================================");
+  console.log("      MULTIPLICATION TABLE GENERATOR      ");
+  console.log("==========================================");
+  console.log("1. Single Table (Part A)");
+  console.log("2. Tables from 1 to N (Part B)");
+  console.log("==========================================");
+
+  const choice = readlineSync.question("Select an option (1 or 2): ").trim();
+
+  if (choice === '1') {
+    console.log("\n--- PART A: SINGLE TABLE ---");
+    const rawInput = readlineSync.question("Enter a number: ");
+    const num = Number(rawInput);
+
+    // Input Validation
+    if (isNaN(num) || !Number.isInteger(num) || num <= 0) {
+      console.log("Error: Please enter a valid positive integer.");
+      return;
+    }
+
+    printSingleTable(num);
+
+  } else if (choice === '2') {
+    console.log("\n--- PART B: TABLES FROM 1 TO N ---");
+    const rawInput = readlineSync.question("Enter N: ");
+    const n = Number(rawInput);
+
+    // Input Validation
+    if (isNaN(n) || !Number.isInteger(n) || n <= 0) {
+      console.log("Error: Please enter a valid positive integer.");
+      return;
+    }
+
+    printMultipleTables(n);
+
+  } else {
+    console.log("Invalid choice. Please run the program again and select 1 or 2.");
+  }
+}
+
+main();

@@ -81,4 +81,109 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+// Global tasks list
+let tasks = [];
+
+// TO-DO LIST FUNCTIONS
+
+
+/**
+ * FEATURE 1: Prompts the user for a task description and adds it to the list.
+ */
+function addTask() {
+  console.log("\n--- ADD A TASK ---");
+  const description = readlineSync.question("Enter task: ").trim();
+
+  if (description.length === 0) {
+    console.log("Error: Task description cannot be empty.");
+    return;
+  }
+
+  tasks.push(description);
+  console.log(`Task added: "${description}"`);
+}
+
+function viewTasks() {
+  console.log("\n--- YOUR TASKS ---");
+
+  if (tasks.length === 0) {
+    console.log("Your to-do list is empty!");
+    return;
+  }
+
+  for (let i = 0; i < tasks.length; i++) {
+    console.log(`${i + 1}. ${tasks[i]}`);
+  }
+}
+
+
+function deleteTask() {
+  console.log("\n--- DELETE A TASK ---");
+
+  if (tasks.length === 0) {
+    console.log("No tasks available to delete.");
+    return;
+  }
+
+  viewTasks();
+  console.log("");
+
+  const rawInput = readlineSync.question("Enter task number to delete: ").trim();
+  const taskNumber = parseInt(rawInput, 10);
+
+  if (isNaN(taskNumber) || taskNumber < 1 || taskNumber > tasks.length) {
+    console.log("Error: Invalid task number.");
+    return;
+  }
+
+  const index = taskNumber - 1;
+  const removedTask = tasks.splice(index, 1)[0];
+
+  console.log(`Task "${removedTask}" has been removed.`);
+}
+
+
+function displayMenu() {
+  console.log("\n============================");
+  console.log("       TO-DO LIST MENU      ");
+  console.log("============================");
+  console.log("1. Add task");
+  console.log("2. View tasks");
+  console.log("3. Delete task");
+  console.log("4. Quit");
+}
+
+// MAIN PROGRAM EXECUTION
+
+
+function main() {
+  let running = true;
+
+  while (running) {
+    displayMenu();
+    const choice = readlineSync.question("Enter your choice (1-4): ").trim();
+
+    switch (choice) {
+      case '1':
+        addTask();
+        break;
+      case '2':
+        viewTasks();
+        break;
+      case '3':
+        deleteTask();
+        break;
+      case '4':
+        console.log("\nGoodbye!");
+        running = false;
+        break;
+      default:
+        console.log("Invalid choice. Please enter a number between 1 and 4.");
+    }
+  }
+}
+
+
+main();
